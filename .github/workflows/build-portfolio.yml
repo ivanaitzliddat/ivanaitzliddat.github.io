@@ -51,7 +51,7 @@ jobs:
           fs.writeFileSync('docs/index.html', html);
           const text = output.map(file => fs.readFileSync(file, 'utf8')).join('\n');
           if (!text.includes('Understand the threat.')) throw new Error('Expected redesigned content is missing');
-          if (/ADAM|Ticketing Hub|STANDCON|ExzenHQ|cydef|raid-ppcoe|202-innovation/i.test(text)) throw new Error('Uncleared project identifier in public output');
+          if (/ADAM|Ticketing Hub|ExzenHQ|cydef|raid-ppcoe|202-innovation/i.test(text)) throw new Error('Uncleared project identifier in public output');
           fs.writeFileSync('docs/.nojekyll', '');
           fs.writeFileSync('docs/build.json', JSON.stringify({sourceCommit: process.env.SOURCE_SHA, builtAt: new Date().toISOString()}) + '\n');
           console.log('Validated redesigned content and public asset boundaries.');

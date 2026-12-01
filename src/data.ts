@@ -13,9 +13,12 @@ export type Project = {
   evidence: string
   limitation: string
   technologies: string[]
-  source: string
-  evidenceSource: string
-  theme: 'signal' | 'vision' | 'review'
+  /** Public repository. Omitted for private work, which offers a walkthrough request instead. */
+  source?: string
+  evidenceSource?: string
+  evidenceLabel?: string
+  featured?: boolean
+  theme: 'signal' | 'vision' | 'review' | 'range'
   status: string
   next: string
 }
@@ -23,7 +26,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'phish-signal-lab', number: '01', title: 'Phish Signal Lab', label: 'Security + machine learning',
-    category: ['Security', 'AI'], theme: 'signal', status: 'Evaluation study',
+    category: ['Security', 'AI'], theme: 'signal', featured: true, status: 'Evaluation study',
     question: 'A strong phishing benchmark. But what is it actually learning?',
     summary: 'A URL-classification experiment that treats dataset shortcuts, split design, and alert thresholds as part of the engineering problem.',
     contribution: 'Built a public evaluation pipeline with dataset checks, hostname features, model comparison, and validation-selected alert thresholds.',
@@ -74,6 +77,24 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'React', 'Express', 'Prisma', 'Claude API'],
     source: 'https://github.com/ivanaitzliddat/miles',
     evidenceSource: 'https://github.com/ivanaitzliddat/miles/blob/main/packages/backend/src/services/cardResearchAgent.ts',
+  },
+  {
+    id: 'standcon26', number: '04', title: 'Connected-Home Security Village', label: 'Security training range · StandCon26',
+    category: ['Security', 'Engineering'], theme: 'range', featured: true, status: 'Ran live · private source',
+    question: 'How do you give every team its own attack range, using only a web browser?',
+    summary: 'A two-phase connected-home hacking village that ran live at StandCon26. Each team attacks its own isolated cloud range from a browser, then reproduces the outcome on an offline, facilitator-supervised hardware bench.',
+    contribution: 'Designed and built the system solo, using Claude and Codex as AI coding assistants: participant portal, per-team range orchestrator, browser-streamed Kali workstations, emulated smart-home targets, facilitator controls, and the offline hardware station.',
+    decisions: [
+      'Give every team a disposable private Docker network with its own Kali workstation and target set, so one team\'s activity can never reach or alter another team\'s environment.',
+      'Stream a full Kali XFCE desktop and terminal through authenticated WebSocket relays. Participants install nothing, configure no proxy, and no VNC or target port is ever published.',
+      'Keep the physical hardware strictly offline. There is no tunnel from the cloud range to the venue or the bench; hardware validation replays only an allowlist of captured device commands.',
+      'Treat the portal database as the source of truth for mission state, so a faulty container is rebuilt without losing progress and each repair is scoped to the component that failed.',
+    ],
+    evidence: 'An automated suite of 816 unit, integration, team-isolation, reset and progression tests passed on 1 December 2026, alongside lint, type-check and Bandit gates. The targets model a real consumer-router vulnerability and an IoT firmware-signing flaw class, with device behaviour captured from owned hardware. The source, challenge content and solutions stay private.',
+    evidenceLabel: 'Request a walkthrough',
+    limitation: 'The source code, challenge content and solutions are not public, so this page describes the design rather than linking to it.',
+    next: 'Interested in the architecture, the isolation model or the test approach? Email me for a walkthrough.',
+    technologies: ['Python', 'FastAPI', 'Docker', 'WebSockets / noVNC', 'ESP32-S3'],
   },
 ]
 
